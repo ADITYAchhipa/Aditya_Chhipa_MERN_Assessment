@@ -24,11 +24,17 @@ const CATEGORY_META: Record<Category, { icon: string; gradient: string; accent: 
     },
 };
 
-const MetricCard: React.FC<MetricCardProps> = ({ category, count, loading }) => {
+const MetricCard: React.FC<MetricCardProps> = ({ category, count, loading, isActive, onClick }) => {
     const meta = CATEGORY_META[category];
 
     return (
-        <div className="metric-card" style={{ '--card-gradient': meta.gradient, '--card-accent': meta.accent } as React.CSSProperties}>
+        <div
+            className={`metric-card ${isActive ? 'metric-card--active' : ''} ${onClick ? 'metric-card--clickable' : ''}`}
+            onClick={onClick}
+            style={{ '--card-gradient': meta.gradient, '--card-accent': meta.accent } as React.CSSProperties}
+            role={onClick ? 'button' : undefined}
+            tabIndex={onClick ? 0 : undefined}
+        >
             <div className="metric-card__header">
                 <span className="metric-card__icon" role="img" aria-label={category}>
                     {meta.icon}

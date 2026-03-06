@@ -36,6 +36,8 @@ export interface MetricCardProps {
     category: Category;
     count: number;
     loading: boolean;
+    isActive?: boolean;
+    onClick?: () => void;
 }
 
 export interface SearchBarProps {
@@ -49,8 +51,11 @@ export interface CourseListProps {
     loading: boolean;
     error: string | null;
     searchQuery: string;
+    activeCategory?: Category | null;
+    onDelete?: (id: string) => void;
 }
 
 export interface CourseCardProps {
     course: CourseDTO;
+    onDelete?: (id: string) => void;
 }

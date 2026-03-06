@@ -7,5 +7,6 @@ const router = Router();
 router.get('/stats', courseController.getCategoryStats);
 router.get('/', courseController.listCourses);
 router.post('/', courseController.createCourse);
+router.delete('/:id', courseController.deleteCourse);
 
 export default router;

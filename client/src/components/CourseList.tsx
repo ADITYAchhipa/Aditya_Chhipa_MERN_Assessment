@@ -2,12 +2,18 @@ import React, { useMemo } from 'react';
 import { CourseListProps } from '../types/api';
 import CourseCard from './CourseCard';
 
-const CourseList: React.FC<CourseListProps> = ({ courses, loading, error, searchQuery }) => {
+const CourseList: React.FC<CourseListProps> = ({ courses, loading, error, searchQuery, activeCategory, onDelete }) => {
     const filtered = useMemo(() => {
-        if (!searchQuery.trim()) return courses;
-        const q = searchQuery.toLowerCase();
-        return courses.filter((c) => c.title.toLowerCase().includes(q));
-    }, [courses, searchQuery]);
+        let result = courses;
+        if (activeCategory) {
+            result = result.filter(c => c.category === activeCategory);
+        }
+        if (searchQuery.trim()) {
+            const q = searchQuery.toLowerCase();
+            result = result.filter(c => c.title.toLowerCase().includes(q));
+        }
+        return result;
+    }, [courses, searchQuery, activeCategory]);
 
     if (error) {
         return (
@@ -47,8 +53,14 @@ const CourseList: React.FC<CourseListProps> = ({ courses, loading, error, search
         return (
             <div className="courses-state" role="status">
                 <span className="courses-state__icon">🔍</span>
-                <p className="courses-state__title">No results for "{searchQuery}"</p>
-                <p className="courses-state__msg">Try a different search term or clear the search.</p>
+                <p className="courses-state__title">No results found</p>
+                <p className="courses-state__msg">
+                    {activeCategory && searchQuery.trim()
+                        ? `No "${searchQuery}" courses found in ${activeCategory}.`
+                        : activeCategory
+                            ? `No courses found in ${activeCategory}.`
+                            : `No results for "${searchQuery}".`}
+                </p>
             </div>
         );
     }
@@ -60,7 +72,7 @@ const CourseList: React.FC<CourseListProps> = ({ courses, loading, error, search
             </p>
             <div className="course-grid">
                 {filtered.map((course) => (
-                    <CourseCard key={course._id} course={course} />
+                    <CourseCard key={course._id} course={course} onDelete={onDelete} />
                 ))}
             </div>
         </div>

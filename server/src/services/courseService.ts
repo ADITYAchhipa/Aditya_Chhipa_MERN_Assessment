@@ -76,3 +76,10 @@ export function isDuplicateKeyError(err: unknown): boolean {
     }
     return false;
 }
+
+// ─── Delete Course ─────────────────────────────────────────────────────────────
+
+export async function deleteCourse(id: string): Promise<boolean> {
+    const result = await Course.findByIdAndDelete(id);
+    return result !== null;
+}

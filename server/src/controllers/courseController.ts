@@ -133,3 +133,29 @@ export async function getCategoryStats(
         next(err);
     }
 }
+
+// ─── DELETE /api/courses/:id ───────────────────────────────────────────────────
+
+export async function deleteCourse(
+    req: Request<{ id: string }>,
+    res: Response,
+    next: NextFunction
+): Promise<void> {
+    try {
+        const { id } = req.params;
+        if (!mongoose.Types.ObjectId.isValid(id)) {
+            res.status(400).json({ error: 'Invalid course ID format', code: 'ERR_VALIDATION' });
+            return;
+        }
+
+        const deleted = await courseService.deleteCourse(id);
+        if (!deleted) {
+            res.status(404).json({ error: 'Course not found', code: 'ERR_NOT_FOUND' });
+            return;
+        }
+
+        res.status(204).send();
+    } catch (err: unknown) {
+        next(err);
+    }
+}
